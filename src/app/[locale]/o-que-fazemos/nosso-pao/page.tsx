@@ -1,0 +1,105 @@
+import Link from "next/link";
+import { ArrowLeft, Heart, MessageCircle, ExternalLink } from "lucide-react";
+import { getDictionary } from "@/i18n";
+import { SITE_LINKS, type Locale } from "@/lib/site-config";
+import { PageHero } from "@/components/PageHero";
+import { ImageGalleryLightbox } from "@/components/ImageGalleryLightbox";
+
+export default async function NossoPaoPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const loc = (locale === "en" ? "en" : "pt") as Locale;
+  const dict = getDictionary(loc);
+  const l = (path: string) => `/${loc}${path}`;
+
+  const gallery = [1, 2, 3, 4].map((n) => ({
+    src: `/images/04_o_que_fazemos/nosso_pao_mbolo_yetu/mbolo-yetu-galeria-0${n}.webp`,
+    alt: `${dict.nossoPao.title} (${n})`,
+  }));
+
+  return (
+    <div>
+      <PageHero
+        eyebrow={dict.nossoPao.eyebrow}
+        title={dict.nossoPao.title}
+        subtitle={dict.nossoPao.subtitle}
+        image="/images/04_o_que_fazemos/nosso_pao_mbolo_yetu/banner-mbolo-yetu.webp"
+      />
+
+      <section className="py-16 sm:py-20 bg-sand">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <Link
+            href={l("/o-que-fazemos")}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            {dict.common.backToActions}
+          </Link>
+
+          {dict.nossoPao.paragraphs.map((p, i) => (
+            <p
+              key={i}
+              className="text-base sm:text-lg text-ink-muted leading-relaxed"
+            >
+              {p}
+            </p>
+          ))}
+
+          <div className="rounded-2xl bg-terracotta-soft border border-terracotta/25 p-6 sm:p-8">
+            <p className="font-serif text-xl text-earth font-medium leading-relaxed">
+              {dict.nossoPao.impactBanner}
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl p-7 border border-sand-dark">
+            <h2 className="font-serif text-2xl font-semibold text-forest">
+              {dict.nossoPao.needsTitle}
+            </h2>
+            <p className="mt-3 text-base text-ink-muted leading-relaxed">
+              {dict.nossoPao.needsText}
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-forest text-white p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <h2 className="font-serif text-2xl font-semibold">
+              {dict.nossoPao.ctaTitle}
+            </h2>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <a
+                href={SITE_LINKS.paypalDonate}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-terracotta hover:bg-terracotta-dark rounded-full transition-colors"
+              >
+                <Heart className="w-4 h-4 fill-current" />
+                {dict.common.donateNow}
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={SITE_LINKS.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-forest-dark bg-white hover:bg-sand rounded-full transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-[#16A34A]" />
+                {dict.common.talkToUs}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-white border-t border-sand-dark">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest mb-8">
+            {dict.nossoPao.galleryTitle}
+          </h2>
+          <ImageGalleryLightbox images={gallery} columns={2} />
+        </div>
+      </section>
+    </div>
+  );
+}

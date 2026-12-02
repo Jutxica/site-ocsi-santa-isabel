@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #2f5222;
+  --color-forest-dark: #1f3915;
+  --color-forest-light: #447033;
+  --color-sage: #e4f0dc;
+  --color-sage-mid: #7ea86e;
+  --color-terracotta: #c55a11;
+  --color-terracotta-dark: #9c4409;
+  --color-terracotta-soft: #f8e8dc;
+  --color-earth: #7a380c;
+  --color-sand: #faf7f2;
+  --color-sand-dark: #e9e1d3;
+  --color-ink: #221d1a;
+  --color-ink-muted: #58504a;
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Fluid root scale for large monitors and Smart TVs (Full HD / 4K) */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+body {
+  background-color: var(--color-sand);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  caret-color: var(--color-terracotta);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+::selection {
+  background-color: var(--color-sage);
+  color: var(--color-forest-dark);
+}
+
+a {
+  text-underline-offset: 0.22em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle warm scrollbar matching the palette */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sand);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfc5b4;
+  border-radius: 999px;
+  border: 2px solid var(--color-sand);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest-light);
+}
+
+/* Mars Scroll Animations (v2.0) — Entradas e Saídas Suaves */
+.rv {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.85s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.rv.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rv.out-top {
+  opacity: 0;
+  transform: translateY(-36px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rv.out-bottom {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Infinite GPU-accelerated Marquee / Ticker */
+@keyframes mars-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.mars-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mars-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.mars-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rv,
+  .rv.in,
+  .rv.out-top,
+  .rv.out-bottom {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .mars-marquee-track {
+    animation: none !important;
+  }
+}
