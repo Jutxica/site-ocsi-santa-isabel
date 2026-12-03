@@ -15,7 +15,8 @@ Website institucional bilíngue (**Português** e **Inglês**) da **Obra de Cari
 - [DESIGN.md](./DESIGN.md) — Filosofia visual, paleta oficial da O.C.S.I., tipografia, responsividade e regras de design
 - [docs/PRD.md](./docs/PRD.md) — Documento de Requisitos do Produto (visão, públicos, funcionalidades e requisitos)
 - [docs/ARQUITETURA.md](./docs/ARQUITETURA.md) — Arquitetura técnica Next.js, pastas e guia para publicar notícias/blog
-- [docs/CMS_SUPABASE.md](./docs/CMS_SUPABASE.md) — Guia do CMS (`/admin`), configuração do Supabase (PostgreSQL + Storage) e modo local
+- [docs/CMS_GITHUB.md](./docs/CMS_GITHUB.md) — Guia do CMS gratuito com **GitHub API** (nunca dorme + backup automático no Git)
+- [docs/CMS_SUPABASE.md](./docs/CMS_SUPABASE.md) — Guia opcional para migrar o CMS para Supabase (PostgreSQL + Storage)
 - [docs/TODO.md](./docs/TODO.md) — Lista do que foi concluído e próximos passos
 
 ## Estrutura de Páginas

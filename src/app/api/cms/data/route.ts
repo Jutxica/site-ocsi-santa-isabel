@@ -3,8 +3,8 @@ import { revalidatePath } from "next/cache";
 import { isAdminAuthenticated } from "@/lib/cms-auth";
 import {
   getCmsData,
-  isSupabaseConfigured,
-  saveCmsSection,
+  getStorageMode,
+  saveCmsUpdates,
 } from "@/lib/cms-store";
 import type { CmsData, CmsSectionKey } from "@/lib/cms-types";
 
@@ -28,7 +28,7 @@ export async function GET() {
   const data = await getCmsData();
   return NextResponse.json({
     data,
-    storage: isSupabaseConfigured() ? "supabase" : "local",
+    storage: getStorageMode(),
   });
 }
 
@@ -49,23 +49,18 @@ export async function PUT(req: Request) {
       );
     }
 
-    let storage: "supabase" | "local" = isSupabaseConfigured()
-      ? "supabase"
-      : "local";
-
+    const filtered: Partial<CmsData> = {};
     for (const [k, v] of Object.entries(body.updates)) {
       if (!ALLOWED_KEYS.includes(k as CmsSectionKey)) continue;
-      const result = await saveCmsSection(
-        k as CmsSectionKey,
-        v as CmsData[CmsSectionKey]
-      );
-      storage = result.storage;
+      (filtered as Record<string, unknown>)[k] = v;
     }
+
+    const result = await saveCmsUpdates(filtered);
 
     // Revalidate the entire site immediately so changes appear live
     revalidatePath("/", "layout");
 
-    return NextResponse.json({ ok: true, storage });
+    return NextResponse.json({ ok: true, storage: result.storage });
   } catch (err) {
     const message =
       err instanceof Error ? err.message : "Erro ao guardar alterações.";

@@ -19,14 +19,16 @@ import {
   Trash2,
   Check,
   Database,
+  Download,
 } from "lucide-react";
 import type { CmsData, TransparencyDoc } from "@/lib/cms-types";
+import type { StorageMode } from "@/lib/cms-store";
 import { UploadField } from "./UploadField";
 import { PostsManager } from "./PostsManager";
 
 interface AdminDashboardProps {
   initialData: CmsData;
-  storageMode: "supabase" | "local";
+  storageMode: StorageMode;
 }
 
 type TabId =
@@ -84,6 +86,19 @@ export function AdminDashboard({
   const handleLogout = async () => {
     await fetch("/api/cms/logout", { method: "POST" });
     window.location.reload();
+  };
+
+  const handleDownloadBackup = () => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ocsi-cms-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("ok", "Backup JSON descarregado com sucesso!");
   };
 
   const navItems: { id: TabId; label: string; icon: typeof LayoutDashboard }[] = [
@@ -175,19 +190,30 @@ export function AdminDashboard({
       <div className="flex-1 min-w-0 flex flex-col lg:pl-64">
         {/* Topbar */}
         <header className="sticky top-0 z-20 bg-white border-b border-sand-dark px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span
               className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full ${
-                storageMode === "supabase"
-                  ? "bg-sage text-forest-dark"
-                  : "bg-terracotta-soft text-earth"
+                storageMode === "local"
+                  ? "bg-terracotta-soft text-earth"
+                  : "bg-sage text-forest-dark"
               }`}
             >
               <Database className="w-3.5 h-3.5" />
               {storageMode === "supabase"
                 ? "Supabase PostgreSQL + Storage Ativo"
-                : "Modo Local (JSON + /public/uploads)"}
+                : storageMode === "github"
+                  ? "GitHub API Ativo (Backup Automático)"
+                  : "Modo Local (JSON + /public/uploads)"}
             </span>
+            <button
+              type="button"
+              onClick={handleDownloadBackup}
+              className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-forest bg-sand hover:bg-sage border border-sand-dark rounded-full transition-colors"
+              title="Guardar uma cópia de segurança de todos os textos e dados do site"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Backup JSON
+            </button>
           </div>
 
           <div className="flex items-center gap-3">

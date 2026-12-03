@@ -1,5 +1,5 @@
 import { isAdminAuthenticated } from "@/lib/cms-auth";
-import { getCmsData, isSupabaseConfigured } from "@/lib/cms-store";
+import { getCmsData, getStorageMode } from "@/lib/cms-store";
 import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 
@@ -12,7 +12,7 @@ export default async function AdminPage() {
   }
 
   const data = await getCmsData();
-  const storageMode = isSupabaseConfigured() ? "supabase" : "local";
+  const storageMode = getStorageMode();
 
   return <AdminDashboard initialData={data} storageMode={storageMode} />;
 }

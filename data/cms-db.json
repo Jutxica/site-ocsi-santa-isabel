@@ -1,0 +1,126 @@
+{
+  "blog": [
+    {
+      "slug": "tudo-e-pelas-criancas-legado-mana-titi",
+      "date": "2026-03-25",
+      "image": "/images/03_mana_titi/banner-mana-titi.webp",
+      "relatedHref": "/mana-titi",
+      "pt": {
+        "title": "“Tudo é pelas Crianças”: a promessa de infância que deu origem à Casa da Criança",
+        "excerpt": "Como a experiência pessoal da Irmã Domingas Loureiro transformou dor em acolhimento e inspirou benfeitores em três continentes.",
+        "category": "Inspiração",
+        "readTime": "4 min de leitura",
+        "author": "Equipa Editorial O.C.S.I.",
+        "body": [
+          "Quando era ainda criança em Kuanza-Norte e depois em Luanda, Domingas Loureiro conheceu de perto as dificuldades e o peso da vulnerabilidade. Em vez de se endurecer, fez uma promessa silenciosa a si mesma: quando crescesse, faria tudo ao seu alcance para que pelo menos uma criança não tivesse de sofrer o abandono que ela conheceu.",
+          "Anos depois, durante um tratamento médico em Portugal em 1989, ficou profundamente marcada ao observar crianças de diferentes origens sociais a estudarem lado a lado na mesma sala de aula. Prometeu levar essa visão de igualdade, saúde e dignidade de volta a Angola.",
+          "O nome da instituição — Obra de Caridade da Criança Santa Isabel — carrega uma dupla homenagem: à figura bíblica de Santa Isabel e à sua própria mãe, Isabel, em cuja casa viveram as primeiras 15 crianças acolhidas.",
+          "Trinta anos depois, o lema da Mana Titi permanece inalterado: “Enquanto existirem crianças necessitando de cuidados, acredito que meu trabalho ainda não está completo.” Cada sala de aula, cada refeição e cada abraço na O.C.S.I. é o cumprimento vivo dessa promessa."
+        ]
+      },
+      "en": {
+        "title": "“It Is All About the Children”: the childhood promise behind Casa da Criança",
+        "excerpt": "How Sister Domingas Loureiro turned personal hardship into a sanctuary of care that has inspired supporters across three continents.",
+        "category": "Inspiration",
+        "readTime": "4 min read",
+        "author": "O.C.S.I. Editorial Team",
+        "body": [
+          "Growing up amid hardship in Kuanza-Norte and Luanda, young Domingas Loureiro made a quiet promise to herself: when she grew up, she would do everything she could so that at least one child would not have to endure abandonment.",
+          "Years later, while receiving medical care in Portugal in 1989, she witnessed children from wealthy and humble backgrounds studying side by side. She vowed to bring that same vision of equality, health, and education back to Angola.",
+          "The charity's name — Saint Isabel's Children's Charity (O.C.S.I.) — honors both the biblical Saint Elizabeth and Sister Domingas's own mother, Isabel, whose home sheltered the very first 15 children.",
+          "Thirty years on, Mana Titi's motto remains unchanged: “As long as there are children in need of care, I believe my work is not yet complete.” Every classroom, shared meal, and smile at O.C.S.I. is the living fulfillment of that promise."
+        ]
+      }
+    },
+    {
+      "slug": "mbolo-yetu-pao-que-nutre-e-ensina-oficio",
+      "date": "2026-02-12",
+      "image": "/images/04_o_que_fazemos/nosso_pao_mbolo_yetu/mbolo-yetu-galeria-01.webp",
+      "relatedHref": "/o-que-fazemos/nosso-pao",
+      "pt": {
+        "title": "M’Bolo Yetu: como o pão de cada dia ensina um ofício e constrói autonomia",
+        "excerpt": "No idioma Kimbundu, M’Bolo Yetu significa “O Nosso Pão”. Na O.C.S.I., a padaria alimenta quase 200 pessoas e forma jovens padeiros.",
+        "category": "Autonomia",
+        "readTime": "4 min de leitura",
+        "author": "Equipa Editorial O.C.S.I.",
+        "body": [
+          "Duas vezes por semana, no contraturno escolar, o aroma de pão acabado de sair do forno percorre a Casa da Criança Santa Isabel. São cerca de 500 a 650 pães de trigo e fubá preparados pelas mãos de jovens entre os 14 e os 22 anos.",
+          "O projecto M’Bolo Yetu vai muito além de resolver a primeira refeição do dia para quase 200 pessoas entre crianças, jovens e colaboradores: ele é uma escola prática de responsabilidade, higiene alimentar, trabalho em equipa e matemática aplicada às receitas e fermentação.",
+          "Ao dominar o ofício da panificação, cada jovem ganha uma competência real para o mercado de trabalho ou para empreender na sua comunidade. E o nosso grande sonho é simples e concreto: expandir a produção para que o nosso pão chegue à mesa todos os dias da semana."
+        ]
+      },
+      "en": {
+        "title": "M’Bolo Yetu: how daily bread teaches a trade and builds self-sufficiency",
+        "excerpt": "In Kimbundu, M’Bolo Yetu means “Our Bread.” At O.C.S.I., the bakery feeds nearly 200 people while training young bakers.",
+        "category": "Self-Sufficiency",
+        "readTime": "4 min read",
+        "author": "O.C.S.I. Editorial Team",
+        "body": [
+          "Twice a week outside school hours, the warm scent of freshly baked bread fills Casa da Criança Santa Isabel. Between 500 and 650 wheat and cornmeal loaves are crafted by young men and women aged 14 to 22.",
+          "The M’Bolo Yetu project does far more than provide morning bread for nearly 200 children, youth, and staff: it is a hands-on classroom for food safety, measurements, fermentation, teamwork, and responsibility.",
+          "By mastering professional baking, youth gain a real livelihood skill for employment or entrepreneurship. Our next goal is clear: expand production so fresh bread reaches every child's table every single day of the week."
+        ]
+      }
+    },
+    {
+      "slug": "quem-ajuda-e-ajudado-circulo-de-cuidado",
+      "date": "2026-01-28",
+      "image": "/images/04_o_que_fazemos/quem_ajuda_e_ajudado/quem-ajuda-galeria-01.webp",
+      "relatedHref": "/o-que-fazemos/quem-ajuda-e-ajudado",
+      "pt": {
+        "title": "Quem Ajuda é Ajudado: o círculo de cuidado entre jovens educadores e os mais novos",
+        "excerpt": "Ao completarem 18 anos, jovens crescidos na O.C.S.I. tornam-se Educadores dos 9 grupos enquanto recebem apoio para prosseguir os estudos.",
+        "category": "Educação",
+        "readTime": "3 min de leitura",
+        "author": "Coordenação Pedagógica O.C.S.I.",
+        "body": [
+          "Um dos maiores desafios de qualquer casa de acolhimento é o momento em que um jovem conclui o Ensino Médio ou atinge os 18 anos. Como apoiar essa transição sem cortar os laços de família?",
+          "A O.C.S.I. encontrou uma resposta profundamente humana: o projecto Quem Ajuda é Ajudado. Jovens que cresceram na casa assumem o papel de Educadores de um dos nove grupos — acompanhando as crianças mais novas nas tarefas escolares, na higiene diária, nas brincadeiras e nos valores.",
+          "Em contrapartida, a instituição articula padrinhos e benfeitores que financiam a continuidade dos estudos destes jovens no Ensino Superior ou técnico. Quem foi acolhido torna-se referência para os mais pequenos, criando uma cadeia de gratidão que transforma gerações."
+        ]
+      },
+      "en": {
+        "title": "Who Helps Is Helped: a circle of care between young educators and younger children",
+        "excerpt": "Upon turning 18, young adults raised at O.C.S.I. step in as group Educators while receiving sponsorship to continue higher education.",
+        "category": "Education",
+        "readTime": "3 min read",
+        "author": "O.C.S.I. Pedagogical Team",
+        "body": [
+          "One of the greatest challenges for any children's home is supporting young adults when they graduate high school or turn 18 — ensuring they do not step into adulthood alone.",
+          "O.C.S.I. answered this with a deeply human model: Who Helps Is Helped (Quem Ajuda é Ajudado). Young adults raised in the home become Educators for one of the nine children's groups, guiding younger boys and girls in homework, daily routines, and values.",
+          "In return, O.C.S.I. connects each Educator with sponsors who fund university or technical studies and a living stipend. Those who were once sheltered become role models for the next generation."
+        ]
+      }
+    },
+    {
+      "slug": "primeira-infancia-papel-do-cic-bairro-ndolela",
+      "date": "2025-11-14",
+      "image": "/images/04_o_que_fazemos/cic_centro_infantil/cic-imagem-ilustrativa.webp",
+      "relatedHref": "/o-que-fazemos/cic",
+      "pt": {
+        "title": "A força da primeira infância: por que o pré-escolar muda o futuro em Angola",
+        "excerpt": "Entre os 3 e os 5 anos formam-se as bases da socialização e da aprendizagem. Conheça como o C.I.C. no Bairro Ndolela prepara crianças para vencer na escola.",
+        "category": "Primeira Infância",
+        "readTime": "3 min de leitura",
+        "author": "Equipa Editorial O.C.S.I.",
+        "body": [
+          "Estudos educacionais em todo o mundo confirmam aquilo que vivemos diariamente no Bairro Ndolela: quando uma criança frequenta o pré-escolar entre os 3 e os 5 anos, os índices de reprovação e desistência no Ensino Primário diminuem drasticamente.",
+          "No Centro Infantil Comunitário (C.I.C.), cada actividade lúdica e organizada ajuda a criança a reconhecer-se, expressar-se e conviver em grupo — enquanto as famílias recebem orientação em saúde materno-infantil, nutrição, registo de nascimento e protecção contra maus-tratos.",
+          "Investir na primeira infância não é apenas preparar uma criança para a 1ª classe: é dar à família inteira a tranquilidade e a base sólida para romper o ciclo da vulnerabilidade."
+        ]
+      },
+      "en": {
+        "title": "The power of early childhood: why preschool changes futures in Angola",
+        "excerpt": "Ages 3 to 5 lay the foundation for socialization and lifelong learning. See how the C.I.C. in Bairro Ndolela prepares children to thrive in primary school.",
+        "category": "Early Childhood",
+        "readTime": "3 min read",
+        "author": "O.C.S.I. Editorial Team",
+        "body": [
+          "Global education research confirms what we see every day in Bairro Ndolela: when a child attends preschool between ages 3 and 5, primary school dropout and repetition rates plummet.",
+          "At the Community Children's Center (C.I.C.), structured play helps each child build confidence and social skills, while families receive support on maternal-child health, nutrition, birth registration, and child protection.",
+          "Investing in early childhood does more than prepare a five-year-old for first grade — it equips entire families to break the cycle of vulnerability."
+        ]
+      }
+    }
+  ]
+}
