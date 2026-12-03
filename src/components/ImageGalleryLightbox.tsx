@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 
 export interface GalleryImage {
   src: string;
@@ -13,6 +13,24 @@ interface ImageGalleryLightboxProps {
   images: GalleryImage[];
   columns?: 2 | 3 | 4;
   featuredFirst?: boolean;
+}
+
+function EditorialCaption({ caption }: { caption: string }) {
+  const parts = caption.split(" — ");
+  if (parts.length >= 2) {
+    return (
+      <figcaption className="mt-2.5 text-xs sm:text-sm leading-snug text-ink-muted">
+        <span className="font-semibold text-forest">{parts[0]}</span>
+        <span className="mx-1.5 text-sand-dark">—</span>
+        <span>{parts.slice(1).join(" — ")}</span>
+      </figcaption>
+    );
+  }
+  return (
+    <figcaption className="mt-2.5 text-xs sm:text-sm leading-snug text-ink-muted">
+      {caption}
+    </figcaption>
+  );
 }
 
 export function ImageGalleryLightbox({
@@ -39,6 +57,8 @@ export function ImageGalleryLightbox({
     return () => window.removeEventListener("keydown", onKey);
   }, [activeIndex, images.length]);
 
+  const useEditorialSplit = featuredFirst && images.length >= 3;
+
   const gridCols =
     columns === 2
       ? "grid-cols-1 sm:grid-cols-2"
@@ -46,44 +66,57 @@ export function ImageGalleryLightbox({
       ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
       : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
 
+  const renderFigure = (
+    img: GalleryImage,
+    idx: number,
+    isFeaturedLead = false
+  ) => (
+    <figure
+      key={img.src + idx}
+      className={isFeaturedLead ? "flex flex-col h-full" : "flex flex-col"}
+    >
+      <button
+        type="button"
+        onClick={() => setActiveIndex(idx)}
+        className={`group relative overflow-hidden rounded-xl bg-sand-dark text-left focus:outline-none focus:ring-2 focus:ring-forest cursor-pointer ${
+          isFeaturedLead
+            ? "aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[420px] w-full"
+            : "aspect-[4/3] w-full"
+        }`}
+      >
+        <img
+          src={img.src}
+          alt={img.alt}
+          loading="lazy"
+          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-white/95 text-forest p-2 rounded-full shadow-sm"
+        >
+          <Maximize2 className="w-4 h-4" />
+        </span>
+      </button>
+      {img.caption && <EditorialCaption caption={img.caption} />}
+    </figure>
+  );
+
   return (
     <>
-      <div className={`grid ${gridCols} gap-4`}>
-        {images.map((img, idx) => {
-          const isFeatured = featuredFirst && idx === 0 && images.length >= 3;
-          return (
-          <button
-            key={img.src + idx}
-            type="button"
-            onClick={() => setActiveIndex(idx)}
-            className={`group relative overflow-hidden rounded-2xl bg-sand-dark text-left focus:outline-none focus:ring-2 focus:ring-forest ${
-              isFeatured
-                ? "sm:col-span-2 lg:row-span-2 aspect-[16/10] lg:aspect-auto lg:min-h-[420px]"
-                : "aspect-[4/3]"
-            }`}
-          >
-            <img
-              src={img.src}
-              alt={img.alt}
-              loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center">
-              <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 text-forest p-2.5 rounded-full shadow-md">
-                <ZoomIn className="w-5 h-5" />
-              </span>
-            </div>
-            {img.caption && (
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-3.5 sm:p-4">
-                <p className="text-xs sm:text-sm font-medium text-white line-clamp-2">
-                  {img.caption}
-                </p>
-              </div>
-            )}
-          </button>
-          );
-        })}
-      </div>
+      {useEditorialSplit ? (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-6">
+            {renderFigure(images[0], 0, true)}
+          </div>
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {images.slice(1).map((img, i) => renderFigure(img, i + 1, false))}
+          </div>
+        </div>
+      ) : (
+        <div className={`grid ${gridCols} gap-6`}>
+          {images.map((img, idx) => renderFigure(img, idx, false))}
+        </div>
+      )}
 
       {activeIndex !== null && (
         <div
