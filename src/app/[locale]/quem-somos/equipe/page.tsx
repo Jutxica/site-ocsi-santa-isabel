@@ -76,42 +76,45 @@ export default async function TeamPage({
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
               {dict.about.teamMembers.map((member) => (
-                <article key={member.name} className="flex flex-col">
-                  {/* Vertical editorial portrait frame */}
-                  <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-sand">
+                <article
+                  key={member.name}
+                  className="flex flex-col sm:flex-row items-start gap-6 sm:gap-7 pb-10 border-b border-sand-dark"
+                >
+                  {/* Clean 1:1 circular portrait matching source photography */}
+                  <div className="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden shrink-0">
                     {member.image ? (
                       <img
                         src={member.image}
                         alt={member.name}
                         loading="lazy"
-                        className="w-full h-full object-cover object-top"
+                        className="w-full h-full object-cover object-center scale-[1.03]"
                       />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center bg-sand border border-sand-dark/60 rounded-xl px-6 text-center">
-                        <span className="font-serif text-5xl font-medium text-forest/60 tracking-wider">
+                      <div className="w-full h-full flex flex-col items-center justify-center bg-sand border border-sand-dark rounded-full">
+                        <span className="font-serif text-4xl font-medium text-forest/70 tracking-wider">
                           {member.initials}
                         </span>
-                        <span className="mt-3 h-px w-8 bg-terracotta/60" />
+                        <span className="mt-2 h-px w-7 bg-terracotta/65" />
                       </div>
                     )}
                   </div>
 
-                  {/* Open typography below portrait */}
-                  <div className="mt-5 flex-1 flex flex-col">
+                  {/* Open editorial typography — zero boxes */}
+                  <div className="flex-1 min-w-0 pt-1">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-terracotta">
                       {member.role}
                     </p>
-                    <h3 className="mt-1.5 font-serif text-xl sm:text-2xl font-semibold text-forest leading-snug">
+                    <h3 className="mt-1 font-serif text-2xl font-semibold text-forest leading-snug">
                       {member.name}
                     </h3>
-                    <p className="mt-3 text-sm text-ink-muted leading-[1.75]">
+                    <p className="mt-3 text-sm sm:text-base text-ink-muted leading-[1.75]">
                       {member.bio}
                     </p>
                     {member.quote && (
                       <blockquote className="mt-4 border-l-2 border-terracotta pl-3.5">
-                        <p className="font-serif text-sm italic text-forest leading-relaxed">
+                        <p className="font-serif text-sm sm:text-base italic text-forest leading-relaxed">
                           {member.quote}
                         </p>
                       </blockquote>
