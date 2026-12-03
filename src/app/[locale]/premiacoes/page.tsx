@@ -21,32 +21,36 @@ export default async function AwardsPage({
         compact
       />
 
-      <section className="py-16 sm:py-24 bg-sand">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl p-8 sm:p-12 border border-sand-dark space-y-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-earth">
-              {dict.awards.statusBadge}
-            </p>
+      <section className="py-16 sm:py-24 2xl:py-28 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Editorial intro column */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest tracking-[-0.02em] leading-tight">
+                {dict.awards.heading}
+              </h2>
+              <p className="mt-5 text-base sm:text-lg text-ink-muted leading-relaxed max-w-[52ch]">
+                {dict.awards.description}
+              </p>
+              <div className="mt-8 h-px w-16 bg-terracotta" />
+            </div>
 
-            <h2 className="font-serif text-3xl font-semibold text-forest tracking-[-0.02em]">
-              {dict.awards.heading}
-            </h2>
-
-            <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-[65ch]">
-              {dict.awards.description}
-            </p>
-
-            <ul className="space-y-3 pt-2">
-              {dict.awards.highlights.map((h) => (
+            {/* Open, box-free numbered honors list */}
+            <ol className="lg:col-span-7 divide-y divide-sand-dark border-t border-b border-sand-dark">
+              {dict.awards.highlights.map((item, idx) => (
                 <li
-                  key={h}
-                  className="flex items-start gap-3 p-4 rounded-xl bg-sand border border-sand-dark text-sm sm:text-base text-ink"
+                  key={item + idx}
+                  className="py-6 sm:py-8 flex items-baseline gap-5 sm:gap-7"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-terracotta mt-2 shrink-0" />
-                  <span>{h}</span>
+                  <span className="font-serif text-xl sm:text-2xl font-medium text-terracotta/85 tabular-nums shrink-0">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <p className="text-base sm:text-lg text-ink leading-relaxed">
+                    {item}
+                  </p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </div>
       </section>
