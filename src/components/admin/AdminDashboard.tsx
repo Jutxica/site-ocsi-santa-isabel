@@ -110,9 +110,9 @@ export function AdminDashboard({
 
   return (
     <div className="min-h-screen bg-sand flex flex-col lg:flex-row">
-      {/* Sidebar */}
-      <aside className="w-full lg:w-64 bg-forest-dark text-white shrink-0 flex flex-col">
-        <div className="p-5 border-b border-white/15 flex items-center justify-between lg:block">
+      {/* Sidebar — fixed on desktop */}
+      <aside className="w-full lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 bg-forest-dark text-white shrink-0 flex flex-col">
+        <div className="p-5 border-b border-white/15 flex items-center justify-between lg:block shrink-0">
           <div className="bg-white rounded-xl px-3 py-2 inline-block">
             <img
               src="/images/00_identidade_e_ui/logo-ocsi-horizontal.png"
@@ -125,7 +125,7 @@ export function AdminDashboard({
           </p>
         </div>
 
-        <nav className="p-3 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible flex-1">
+        <nav className="p-3 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-y-auto flex-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -133,7 +133,10 @@ export function AdminDashboard({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setTab(item.id)}
+                onClick={() => {
+                  setTab(item.id);
+                  window.scrollTo({ top: 0, behavior: "instant" });
+                }}
                 className={`flex items-center gap-2.5 px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-xl whitespace-nowrap transition-colors text-left ${
                   active
                     ? "bg-terracotta text-white"
@@ -147,7 +150,7 @@ export function AdminDashboard({
           })}
         </nav>
 
-        <div className="p-4 border-t border-white/15 flex items-center justify-between gap-2 text-xs">
+        <div className="p-4 border-t border-white/15 flex items-center justify-between gap-2 text-xs shrink-0">
           <a
             href="/pt"
             target="_blank"
@@ -169,9 +172,9 @@ export function AdminDashboard({
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 flex flex-col lg:pl-64">
         {/* Topbar */}
-        <header className="bg-white border-b border-sand-dark px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 bg-white border-b border-sand-dark px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span
               className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full ${
@@ -227,7 +230,7 @@ export function AdminDashboard({
         )}
 
         {/* Body */}
-        <main className="p-5 sm:p-8 max-w-6xl w-full mx-auto space-y-8">
+        <main className="p-5 sm:p-8 max-w-7xl w-full mx-auto space-y-8">
           {/* 1. OVERVIEW */}
           {tab === "overview" && (
             <div className="space-y-8">
@@ -486,6 +489,7 @@ export function AdminDashboard({
           {/* 3. NEWS */}
           {tab === "news" && (
             <PostsManager
+              key="news"
               title="Gestão de Notícias"
               folder="noticias"
               posts={data.news}
@@ -496,6 +500,7 @@ export function AdminDashboard({
           {/* 4. BLOG */}
           {tab === "blog" && (
             <PostsManager
+              key="blog"
               title="Gestão do Blog & Reflexões"
               folder="blog"
               posts={data.blog}
