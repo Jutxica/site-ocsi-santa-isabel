@@ -23,8 +23,9 @@ export default async function TeamPage({
         image="/images/02_quem_somos/ocsi_e_historico/banner-ocsi-somos-todos-nos.webp"
       />
 
+      {/* Intro & Team Numbers — open editorial layout, zero boxes */}
       <section className="py-16 sm:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <Link
               href={l("/quem-somos")}
@@ -35,29 +36,28 @@ export default async function TeamPage({
             </Link>
           </div>
 
-          {/* Intro + Stats */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-14">
-            <div className="lg:col-span-7 space-y-4 max-w-[64ch]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-7 space-y-5 max-w-[62ch]">
               {dict.about.teamIntro.map((p, i) => (
                 <p
                   key={i}
-                  className="text-base sm:text-lg text-ink-muted leading-relaxed"
+                  className="text-base sm:text-lg text-ink-muted leading-[1.8]"
                 >
                   {p}
                 </p>
               ))}
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
+            <div className="lg:col-span-5 grid grid-cols-2 gap-x-8 gap-y-7 pt-2">
               {dict.about.teamStats.map((st) => (
                 <div
                   key={st.label}
-                  className="bg-sand rounded-2xl p-5 border border-sand-dark text-center"
+                  className="border-t border-sand-dark pt-4"
                 >
-                  <p className="font-serif text-2xl sm:text-3xl font-bold text-forest tabular-nums">
+                  <p className="font-serif text-3xl sm:text-4xl font-semibold text-forest tabular-nums leading-none">
                     {st.value}
                   </p>
-                  <p className="mt-1 text-xs font-medium text-ink-muted">
+                  <p className="mt-2 text-xs sm:text-sm text-ink-muted leading-snug">
                     {st.label}
                   </p>
                 </div>
@@ -65,56 +65,65 @@ export default async function TeamPage({
             </div>
           </div>
 
-          {/* Leadership Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {dict.about.teamMembers.map((member) => (
-              <article
-                key={member.name}
-                className="bg-sand/75 hover:bg-sand rounded-2xl p-7 sm:p-8 border border-sand-dark transition-colors flex flex-col sm:flex-row items-center sm:items-start gap-6"
-              >
-                <div className="shrink-0">
-                  {member.image ? (
-                    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-white border border-sand-dark">
+          {/* Editorial Leadership Portraits — zero cards, zero harsh circles */}
+          <div className="mt-20 pt-16 border-t border-sand-dark">
+            <div className="max-w-2xl mb-12">
+              <div className="h-px w-12 bg-terracotta mb-4" />
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest tracking-[-0.02em]">
+                {loc === "pt"
+                  ? "Coordenação & Gestão Diária"
+                  : "Coordination & Daily Leadership"}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
+              {dict.about.teamMembers.map((member) => (
+                <article key={member.name} className="flex flex-col">
+                  {/* Vertical editorial portrait frame */}
+                  <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-sand">
+                    {member.image ? (
                       <img
                         src={member.image}
                         alt={member.name}
                         loading="lazy"
-                        className="w-full h-full rounded-full object-cover bg-white"
+                        className="w-full h-full object-cover object-top"
                       />
-                    </div>
-                  ) : (
-                    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-forest text-white flex items-center justify-center">
-                      <span className="font-serif text-3xl font-semibold tracking-wider">
-                        {member.initials}
-                      </span>
-                    </div>
-                  )}
-                </div>
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center bg-sand border border-sand-dark/60 rounded-xl px-6 text-center">
+                        <span className="font-serif text-5xl font-medium text-forest/60 tracking-wider">
+                          {member.initials}
+                        </span>
+                        <span className="mt-3 h-px w-8 bg-terracotta/60" />
+                      </div>
+                    )}
+                  </div>
 
-                <div className="flex-1 text-center sm:text-left space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-earth">
-                    {member.role}
-                  </p>
-                  <h2 className="font-serif text-2xl font-semibold text-forest">
-                    {member.name}
-                  </h2>
-                  <p className="text-sm text-ink-muted leading-relaxed">
-                    {member.bio}
-                  </p>
-                  {member.quote && (
-                    <blockquote className="mt-3 pt-3 border-t border-sand-dark text-left">
-                      <p className="text-sm italic font-medium text-forest leading-relaxed">
-                        {member.quote}
-                      </p>
-                    </blockquote>
-                  )}
-                </div>
-              </article>
-            ))}
+                  {/* Open typography below portrait */}
+                  <div className="mt-5 flex-1 flex flex-col">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-terracotta">
+                      {member.role}
+                    </p>
+                    <h3 className="mt-1.5 font-serif text-xl sm:text-2xl font-semibold text-forest leading-snug">
+                      {member.name}
+                    </h3>
+                    <p className="mt-3 text-sm text-ink-muted leading-[1.75]">
+                      {member.bio}
+                    </p>
+                    {member.quote && (
+                      <blockquote className="mt-4 border-l-2 border-terracotta pl-3.5">
+                        <p className="font-serif text-sm italic text-forest leading-relaxed">
+                          {member.quote}
+                        </p>
+                      </blockquote>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
 
           {/* CTA Banner to Interactive Org Chart Page */}
-          <div className="mt-12 rounded-2xl bg-forest-dark text-white p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="mt-20 rounded-2xl bg-forest-dark text-white p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold tracking-[-0.015em]">
                 {dict.about.orgChartBannerTitle}
