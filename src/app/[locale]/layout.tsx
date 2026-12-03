@@ -6,6 +6,7 @@ import { LOCALES, type Locale } from "@/lib/site-config";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MarsScrollProvider } from "@/components/MarsScrollProvider";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -25,6 +26,27 @@ export async function generateMetadata({
       template: `%s | ${dict.meta.shortName}`,
     },
     description: dict.meta.description,
+    openGraph: {
+      type: "website",
+      locale: locale === "en" ? "en_US" : "pt_AO",
+      siteName: dict.meta.siteName,
+      title: dict.meta.siteName,
+      description: dict.meta.description,
+      images: [
+        {
+          url: cms.settings.heroImage || "/images/01_home/hero-principal.webp",
+          width: 1200,
+          height: 630,
+          alt: dict.meta.siteName,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.siteName,
+      description: dict.meta.description,
+      images: [cms.settings.heroImage || "/images/01_home/hero-principal.webp"],
+    },
   };
 }
 
@@ -51,6 +73,10 @@ export default async function LocaleLayout({
         locale={locale as Locale}
         dict={dict}
         siteLinks={cms.settings.siteLinks}
+      />
+      <FloatingWhatsApp
+        href={cms.settings.siteLinks.whatsappUrl}
+        label={dict.common.whatsappSecretary}
       />
     </>
   );

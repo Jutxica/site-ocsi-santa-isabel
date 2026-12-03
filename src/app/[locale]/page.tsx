@@ -27,6 +27,8 @@ export default async function HomePage({
           <img
             src={cms.settings.heroImage}
             alt={dict.meta.siteName}
+            loading="eager"
+            fetchPriority="high"
             className="w-full h-full object-cover object-[center_18%] lg:object-[center_20%]"
           />
         </div>
@@ -375,6 +377,51 @@ export default async function HomePage({
           />
         </div>
       </section>
+
+      {/* 6C. TRUST & INSTITUTIONAL PARTNERS STRIP */}
+      {cms.partners.length > 0 && (
+        <section className="py-14 sm:py-16 bg-sand border-t border-sand-dark">
+          <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest tracking-[-0.02em]">
+                  {loc === "pt"
+                    ? "Quem caminha connosco"
+                    : "Partners who walk with us"}
+                </h2>
+                <p className="mt-1 text-sm text-ink-muted">
+                  {loc === "pt"
+                    ? "Empresas, instituições e fundações que confiam na transparência e missão da O.C.S.I."
+                    : "Organizations, companies, and foundations trusting O.C.S.I.'s mission and accountability."}
+                </p>
+              </div>
+              <Link
+                href={l("/parcerias")}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-terracotta transition-colors shrink-0"
+              >
+                {loc === "pt" ? "Ver todos os parceiros" : "View all partners"}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 items-center">
+              {cms.partners.slice(0, 6).map((partner) => (
+                <div
+                  key={partner.name}
+                  className="bg-white rounded-xl px-4 py-5 flex items-center justify-center h-24 border border-sand-dark/70"
+                >
+                  <img
+                    src={partner.src}
+                    alt={partner.name}
+                    loading="lazy"
+                    className="max-h-12 w-auto max-w-[130px] object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 7. CONTACT STRIP */}
       <section className="relative py-16 sm:py-20 bg-forest overflow-hidden">

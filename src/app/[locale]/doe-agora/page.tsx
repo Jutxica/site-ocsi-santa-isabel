@@ -1,4 +1,5 @@
-import { MessageCircle, ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { MessageCircle, ExternalLink, ArrowRight } from "lucide-react";
 import { getCmsData } from "@/lib/cms-store";
 import type { Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
@@ -296,7 +297,84 @@ export default async function DonatePage({
             </a>
           </div>
 
-          <p className="mt-10 text-center font-serif text-xl text-forest">
+          {/* Donor FAQ — open editorial objection handling */}
+          <div className="mt-16 pt-14 border-t border-sand-dark">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+              <div className="lg:col-span-5">
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest tracking-[-0.02em]">
+                  {loc === "pt"
+                    ? "Transparência & dúvidas frequentes"
+                    : "Transparency & donor FAQ"}
+                </h2>
+                <p className="mt-3 text-base text-ink-muted leading-relaxed">
+                  {loc === "pt"
+                    ? "Cada contributo é acompanhado com responsabilidade pela Direção Geral da O.C.S.I. em Viana, Luanda."
+                    : "Every contribution is stewarded responsibly by O.C.S.I.'s General Board in Viana, Luanda."}
+                </p>
+                <Link
+                  href={`/${loc}/transparencia`}
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-terracotta-dark transition-colors"
+                >
+                  {loc === "pt"
+                    ? "Consultar página de Transparência"
+                    : "Visit Transparency page"}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              <dl className="lg:col-span-7 divide-y divide-sand-dark border-y border-sand-dark">
+                {(loc === "pt"
+                  ? [
+                      {
+                        q: "Para onde vai exatamente a minha doação?",
+                        a: "Os recursos financiam diretamente alimentação diária, cuidados médicos, material escolar, manutenção dos 9 grupos de acolhimento e projectos de autonomia como a Padaria M’Bolo Yetu e a escola Flor do Saber.",
+                      },
+                      {
+                        q: "Posso receber comprovativo ou dedução fiscal?",
+                        a: "Sim. Para transferências em Angola ou Portugal, basta enviar o comprovativo por WhatsApp ou e-mail para emissão de recibo institucional. Doadores nos Estados Unidos podem doar pela The Sister Domingas & Friends Foundation (501(c)(3)) com dedução fiscal.",
+                      },
+                      {
+                        q: "Posso contribuir mensalmente ou doar em géneros?",
+                        a: "Sim. Tanto o apoio recorrente quanto doações de alimentos, roupa, livros, medicamentos ou equipamentos são bem-vindos — fale com a nossa secretaria no WhatsApp para coordenar.",
+                      },
+                      {
+                        q: "Posso visitar a Casa da Criança Santa Isabel?",
+                        a: "Recebemos visitas agendadas de benfeitores, famílias, empresas e voluntários em Viana, Luanda, respeitando sempre a privacidade e a rotina escolar das crianças.",
+                      },
+                    ]
+                  : [
+                      {
+                        q: "Where does my donation go?",
+                        a: "Funds directly support daily nutritious meals, medical care, school supplies, the 9 residential groups, and self-sufficiency initiatives such as M’Bolo Yetu Bakery and Flor do Saber School.",
+                      },
+                      {
+                        q: "Can I receive a receipt or tax deduction?",
+                        a: "Yes. For transfers in Angola or Portugal, send your receipt via WhatsApp or email for institutional confirmation. U.S. donors can give through The Sister Domingas & Friends Foundation (501(c)(3)) for a tax-deductible receipt.",
+                      },
+                      {
+                        q: "Can I give monthly or donate in-kind supplies?",
+                        a: "Yes. Recurring sponsorships as well as donations of food, clothing, books, medicines, or equipment are deeply appreciated — message our secretary on WhatsApp to coordinate.",
+                      },
+                      {
+                        q: "Can I visit Casa da Criança Santa Isabel?",
+                        a: "We welcome scheduled visits from donors, companies, and volunteers in Viana, Luanda, always respecting the children's privacy and school routines.",
+                      },
+                    ]
+                ).map((faq) => (
+                  <div key={faq.q} className="py-5">
+                    <dt className="font-serif text-lg font-semibold text-forest">
+                      {faq.q}
+                    </dt>
+                    <dd className="mt-2 text-sm sm:text-base text-ink-muted leading-relaxed">
+                      {faq.a}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+
+          <p className="mt-12 text-center font-serif text-xl text-forest">
             {d.closingMessage}
           </p>
         </div>
