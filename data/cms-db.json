@@ -439,7 +439,7 @@
           "role": "Secretaria",
           "name": "Nunes Lunga Umue",
           "initials": "NL",
-          "image": "/images/02_quem_somos/equipe/nunes-lunga-umue.webp",
+          "image": "https://raw.githubusercontent.com/Jutxica/site-ocsi-santa-isabel/main/public/uploads/equipe/1796308966061-nunes-lunga-umue.webp",
           "bio": "Assegura o atendimento aos benfeitores, parceiros, famílias e à gestão documental da instituição em ligação direta com a Direção Geral.",
           "quote": "“Trabalhar na OCSI é praticar o evangelho de Cristo, fazer o bem sempre.”"
         },
