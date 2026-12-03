@@ -998,5 +998,96 @@
       "beVolunteer": "Seja Voluntário",
       "bePartner": "Seja um Parceiro"
     }
-  }
+  },
+  "partners": [
+    {
+      "name": "Sonangol",
+      "src": "/images/06_parcerias_e_voluntariado/logos_parceiros/parceiro-01.webp"
+    },
+    {
+      "name": "Esso Angola",
+      "src": "/images/06_parcerias_e_voluntariado/logos_parceiros/parceiro-02.webp"
+    },
+    {
+      "name": "AfriCare",
+      "src": "/images/06_parcerias_e_voluntariado/logos_parceiros/parceiro-03.webp"
+    },
+    {
+      "name": "International S.O.S.",
+      "src": "/images/06_parcerias_e_voluntariado/logos_parceiros/parceiro-04.webp"
+    },
+    {
+      "name": "Fraternidade Missões Humanitárias Internacionais",
+      "src": "/images/06_parcerias_e_voluntariado/logos_parceiros/parceiro-05.webp"
+    },
+    {
+      "name": "ALVD – Associação dos Leigos Voluntários Dehonianos",
+      "src": "/images/06_parcerias_e_voluntariado/logos_parceiros/parceiro-06.webp"
+    },
+    {
+      "name": "Dehonianos Angola",
+      "src": "https://raw.githubusercontent.com/Jutxica/site-ocsi-santa-isabel/main/public/uploads/parceiros/1796303132423-images.jpeg"
+    }
+  ],
+  "coralSongs": [
+    {
+      "id": "TFqHZrqdBE0",
+      "titlePt": "Coral Flor do Imbondeiro — Canção em Destaque I",
+      "titleEn": "Flor do Imbondeiro Choir — Featured Song I",
+      "poster": "/images/04_o_que_fazemos/nossa_voz_coral/coral-destaque-01.webp"
+    },
+    {
+      "id": "iiZCLbckxEc",
+      "titlePt": "Coral Flor do Imbondeiro — Canção em Destaque II",
+      "titleEn": "Flor do Imbondeiro Choir — Featured Song II",
+      "poster": "/images/04_o_que_fazemos/nossa_voz_coral/coral-destaque-02.webp"
+    },
+    {
+      "id": "--6pOOhtxUo",
+      "titlePt": "Vou Falar",
+      "titleEn": "Vou Falar (I Will Speak)"
+    },
+    {
+      "id": "BVPnnZYirxs",
+      "titlePt": "Além de Amar",
+      "titleEn": "Além de Amar (Beyond Love)"
+    },
+    {
+      "id": "yLD4KXvJQyc",
+      "titlePt": "Pedro",
+      "titleEn": "Pedro"
+    },
+    {
+      "id": "Wa8JGupIvBg",
+      "titlePt": "Está Consumado",
+      "titleEn": "Está Consumado (It Is Finished)"
+    },
+    {
+      "id": "PGyrbSxD7hg",
+      "titlePt": "Pai, perdoa-lhes",
+      "titleEn": "Pai, perdoa-lhes (Father, Forgive Them)"
+    }
+  ],
+  "coralInterviews": [
+    {
+      "id": "wLMdO0kc_rE",
+      "titlePt": "Misericórdia és Tu — Entrevista Amélia de Jesus e Domingas Loureiro",
+      "titleEn": "Misericórdia és Tu — Interview with Amélia de Jesus & Sister Domingas"
+    },
+    {
+      "id": "HkCs24osLC0",
+      "titlePt": "Grande e Poderoso — Entrevista Conceição Miguel",
+      "titleEn": "Grande e Poderoso — Interview with Conceição Miguel"
+    },
+    {
+      "id": "KI5yagFp93Q",
+      "titlePt": "Aleluia — Entrevista Naviel Neves",
+      "titleEn": "Aleluia — Interview with Naviel Neves"
+    },
+    {
+      "id": "k19XoONO6U0",
+      "titlePt": "Além de Amar — Entrevista Atanásio Haimbodi e Raul Cabedal",
+      "titleEn": "Além de Amar — Interview with Atanásio Haimbodi & Raul Cabedal"
+    }
+  ]
 }
