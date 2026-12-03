@@ -104,6 +104,16 @@ export function Footer({ locale, dict }: FooterProps) {
                   {dict.nav.actionItems.awards}
                 </Link>
               </li>
+              <li>
+                <Link href={l("/noticias")} className="hover:text-white transition-colors">
+                  {locale === "pt" ? "Notícias" : "News"}
+                </Link>
+              </li>
+              <li>
+                <Link href={l("/blog")} className="hover:text-white transition-colors">
+                  {locale === "pt" ? "Blog & Reflexões" : "Blog & Stories"}
+                </Link>
+              </li>
             </ul>
           </div>
 

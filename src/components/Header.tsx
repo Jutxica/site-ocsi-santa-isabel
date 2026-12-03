@@ -45,6 +45,8 @@ export function Header({ locale, dict }: HeaderProps) {
         { href: l("/quem-somos"), label: dict.nav.aboutItems.ocsi },
         { href: l("/quem-somos/historico"), label: dict.nav.aboutItems.history },
         { href: l("/mana-titi"), label: dict.nav.aboutItems.manaTiti },
+        { href: l("/noticias"), label: locale === "pt" ? "Notícias" : "News" },
+        { href: l("/blog"), label: locale === "pt" ? "Blog & Reflexões" : "Blog & Stories" },
       ],
     },
     {
