@@ -1,6 +1,6 @@
 import { MessageCircle, ExternalLink } from "lucide-react";
-import { getDictionary } from "@/i18n";
-import { BANK_ACCOUNTS, SITE_LINKS, type Locale } from "@/lib/site-config";
+import { getCmsData } from "@/lib/cms-store";
+import type { Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
 import { DonateInteractiveTiers } from "@/components/DonateInteractiveTiers";
 import { CopyButton } from "@/components/CopyButton";
@@ -13,7 +13,10 @@ export default async function DonatePage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = cms[loc];
+  const BANK_ACCOUNTS = cms.settings.bankAccounts;
+  const SITE_LINKS = cms.settings.siteLinks;
   const d = dict.donate;
 
   return (

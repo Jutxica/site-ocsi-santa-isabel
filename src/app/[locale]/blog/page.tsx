@@ -1,6 +1,6 @@
 import { PageHero } from "@/components/PageHero";
 import { PostListingClient } from "@/components/PostListingClient";
-import { BLOG_POSTS } from "@/data/content-posts";
+import { getCmsData } from "@/lib/cms-store";
 import type { Locale } from "@/lib/site-config";
 
 export default async function BlogPage({
@@ -10,6 +10,7 @@ export default async function BlogPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
+  const cms = await getCmsData();
 
   return (
     <div>
@@ -29,7 +30,7 @@ export default async function BlogPage({
           <PostListingClient
             locale={loc}
             basePath="blog"
-            posts={BLOG_POSTS}
+            posts={cms.blog}
           />
         </div>
       </section>

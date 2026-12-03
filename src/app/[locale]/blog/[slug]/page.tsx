@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Heart } from "lucide-react";
 import { BLOG_POSTS } from "@/data/content-posts";
+import { getCmsData } from "@/lib/cms-store";
 import { LOCALES, type Locale } from "@/lib/site-config";
-import { getDictionary } from "@/i18n";
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
@@ -18,8 +18,9 @@ export default async function BlogDetailPage({
 }) {
   const { locale, slug } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const cms = await getCmsData();
+  const dict = cms[loc];
+  const post = cms.blog.find((p) => p.slug === slug);
 
   if (!post) notFound();
 

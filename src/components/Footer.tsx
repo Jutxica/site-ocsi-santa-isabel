@@ -2,13 +2,16 @@ import Link from "next/link";
 import { Mail, Phone, MapPin, Heart, MessageCircle } from "lucide-react";
 import { SITE_LINKS, type Locale } from "@/lib/site-config";
 import type { Dictionary } from "@/i18n/types";
+import type { CmsSettings } from "@/lib/cms-types";
 
 interface FooterProps {
   locale: Locale;
   dict: Dictionary;
+  siteLinks?: CmsSettings["siteLinks"];
 }
 
-export function Footer({ locale, dict }: FooterProps) {
+export function Footer({ locale, dict, siteLinks }: FooterProps) {
+  const links = siteLinks ?? SITE_LINKS;
   const l = (path: string) => `/${locale}${path}`;
 
   return (
@@ -29,7 +32,7 @@ export function Footer({ locale, dict }: FooterProps) {
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <a
-                href={SITE_LINKS.facebook}
+                href={links.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 rounded-full transition-colors"
@@ -37,7 +40,7 @@ export function Footer({ locale, dict }: FooterProps) {
                 Facebook
               </a>
               <a
-                href={SITE_LINKS.instagram}
+                href={links.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 rounded-full transition-colors"
@@ -45,7 +48,7 @@ export function Footer({ locale, dict }: FooterProps) {
                 Instagram
               </a>
               <a
-                href={SITE_LINKS.youtubeChannel}
+                href={links.youtubeChannel}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 rounded-full transition-colors"
@@ -53,7 +56,7 @@ export function Footer({ locale, dict }: FooterProps) {
                 YouTube
               </a>
               <a
-                href={SITE_LINKS.linkedin}
+                href={links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 rounded-full transition-colors"
@@ -189,7 +192,7 @@ export function Footer({ locale, dict }: FooterProps) {
               </li>
               <li>
                 <a
-                  href={SITE_LINKS.sisterDomingas}
+                  href={links.sisterDomingas}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
@@ -216,10 +219,10 @@ export function Footer({ locale, dict }: FooterProps) {
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-sage mt-0.5 shrink-0" />
                 <a
-                  href={`mailto:${SITE_LINKS.emails[0]}`}
+                  href={`mailto:${links.emails[0]}`}
                   className="hover:text-white text-xs sm:text-sm break-all sm:break-normal"
                 >
-                  {SITE_LINKS.emails[0]}
+                  {links.emails[0]}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
@@ -227,21 +230,21 @@ export function Footer({ locale, dict }: FooterProps) {
                 <div className="space-y-1">
                   <p className="whitespace-nowrap">
                     <span className="text-white/60 block text-xs">{dict.common.secretaria}</span>
-                    {SITE_LINKS.phoneSecretaria}
+                    {links.phoneSecretaria}
                   </p>
                   <p className="whitespace-nowrap">
                     <span className="text-white/60 block text-xs">{dict.common.diretoria}</span>
-                    {SITE_LINKS.phoneDiretoria}
+                    {links.phoneDiretoria}
                   </p>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-sage mt-0.5 shrink-0" />
-                <span>{SITE_LINKS.address}</span>
+                <span>{links.address}</span>
               </li>
             </ul>
             <a
-              href={SITE_LINKS.whatsappUrl}
+              href={links.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold bg-[#25D366]/20 hover:bg-[#25D366]/30 text-white border border-[#25D366]/40 rounded-full transition-colors"

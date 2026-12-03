@@ -1,6 +1,6 @@
 import { MessageCircle } from "lucide-react";
-import { getDictionary } from "@/i18n";
-import { PARTNER_LOGOS, SITE_LINKS, type Locale } from "@/lib/site-config";
+import { getCmsData } from "@/lib/cms-store";
+import type { Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
 import { ImageGalleryLightbox } from "@/components/ImageGalleryLightbox";
 
@@ -11,7 +11,10 @@ export default async function PartnersPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = cms[loc];
+  const PARTNER_LOGOS = cms.partners;
+  const SITE_LINKS = cms.settings.siteLinks;
 
   const partnerActivityImages = [
     {

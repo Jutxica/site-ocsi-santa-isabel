@@ -1,12 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, MessageCircle, ExternalLink } from "lucide-react";
-import { getDictionary } from "@/i18n";
-import {
-  SITE_LINKS,
-  YOUTUBE_CORAL_SONGS,
-  YOUTUBE_CORAL_INTERVIEWS,
-  type Locale,
-} from "@/lib/site-config";
+import { getCmsData } from "@/lib/cms-store";
+import type { Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { ImageGalleryLightbox } from "@/components/ImageGalleryLightbox";
@@ -18,7 +13,11 @@ export default async function NossaVozPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = cms[loc];
+  const SITE_LINKS = cms.settings.siteLinks;
+  const YOUTUBE_CORAL_SONGS = cms.coralSongs;
+  const YOUTUBE_CORAL_INTERVIEWS = cms.coralInterviews;
   const l = (path: string) => `/${loc}${path}`;
 
   const gallery = [1, 2, 3, 4].map((n) => ({

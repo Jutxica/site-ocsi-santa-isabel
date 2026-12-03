@@ -1,6 +1,6 @@
 import { MessageCircle, ExternalLink } from "lucide-react";
-import { getDictionary } from "@/i18n";
-import { SITE_LINKS, type Locale } from "@/lib/site-config";
+import { getCmsData } from "@/lib/cms-store";
+import type { Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
 
 export default async function ContactPage({
@@ -10,7 +10,9 @@ export default async function ContactPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = cms[loc];
+  const SITE_LINKS = cms.settings.siteLinks;
 
   return (
     <div>

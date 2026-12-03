@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
-import { getDictionary } from "@/i18n";
-import { SITE_LINKS, type Locale } from "@/lib/site-config";
+import { getCmsData } from "@/lib/cms-store";
+import type { Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
 import { ImageGalleryLightbox } from "@/components/ImageGalleryLightbox";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
@@ -12,7 +12,9 @@ export default async function ManaTitiPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = cms[loc];
+  const SITE_LINKS = cms.settings.siteLinks;
 
   const gallery = [1, 2, 3, 4, 5, 6, 7].map((n) => ({
     src: `/images/03_mana_titi/mana-titi-galeria-0${n}.webp`,

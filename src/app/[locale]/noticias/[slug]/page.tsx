@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Heart } from "lucide-react";
 import { NEWS_ITEMS } from "@/data/content-posts";
+import { getCmsData } from "@/lib/cms-store";
 import { LOCALES, type Locale } from "@/lib/site-config";
-import { getDictionary } from "@/i18n";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 
 export function generateStaticParams() {
@@ -19,8 +19,9 @@ export default async function NewsDetailPage({
 }) {
   const { locale, slug } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
-  const post = NEWS_ITEMS.find((p) => p.slug === slug);
+  const cms = await getCmsData();
+  const dict = cms[loc];
+  const post = cms.news.find((p) => p.slug === slug);
 
   if (!post) notFound();
 

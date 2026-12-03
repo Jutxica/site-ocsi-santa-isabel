@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Heart, MessageCircle, ExternalLink } from "lucide-react";
-import { getDictionary } from "@/i18n";
-import { SITE_LINKS, type Locale } from "@/lib/site-config";
+import { getCmsData } from "@/lib/cms-store";
+import type { Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
 import { ImageGalleryLightbox } from "@/components/ImageGalleryLightbox";
 
@@ -12,7 +12,9 @@ export default async function NossoPaoPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = cms[loc];
+  const SITE_LINKS = cms.settings.siteLinks;
   const l = (path: string) => `/${loc}${path}`;
 
   const gallery = [1, 2, 3, 4].map((n) => ({

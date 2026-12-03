@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { getDictionary } from "@/i18n";
+import { getCmsData } from "@/lib/cms-store";
 import type { Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
 import { ImageGalleryLightbox } from "@/components/ImageGalleryLightbox";
@@ -12,7 +12,8 @@ export default async function CasaDaCriancaPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = cms[loc];
   const l = (path: string) => `/${loc}${path}`;
 
   const activityGallery = dict.casaDaCrianca.activities.map((a) => ({

@@ -1,6 +1,6 @@
 import { PageHero } from "@/components/PageHero";
 import { PostListingClient } from "@/components/PostListingClient";
-import { NEWS_ITEMS } from "@/data/content-posts";
+import { getCmsData } from "@/lib/cms-store";
 import type { Locale } from "@/lib/site-config";
 
 export default async function NewsPage({
@@ -10,6 +10,7 @@ export default async function NewsPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
+  const cms = await getCmsData();
 
   return (
     <div>
@@ -29,7 +30,7 @@ export default async function NewsPage({
           <PostListingClient
             locale={loc}
             basePath="noticias"
-            posts={NEWS_ITEMS}
+            posts={cms.news}
           />
         </div>
       </section>

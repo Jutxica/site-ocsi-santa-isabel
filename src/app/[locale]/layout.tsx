@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDictionary, isValidLocale } from "@/i18n";
+import { isValidLocale } from "@/i18n";
+import { getCmsData } from "@/lib/cms-store";
 import { LOCALES, type Locale } from "@/lib/site-config";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -16,7 +17,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const dict = getDictionary(locale);
+  const cms = await getCmsData();
+  const dict = locale === "en" ? cms.en : cms.pt;
   return {
     title: {
       default: dict.meta.siteName,
@@ -37,13 +39,19 @@ export default async function LocaleLayout({
   if (!isValidLocale(locale)) {
     notFound();
   }
-  const dict = getDictionary(locale as Locale);
+  const cms = await getCmsData();
+  const dict = locale === "en" ? cms.en : cms.pt;
 
   return (
     <>
       <Header key={`header-${locale}`} locale={locale as Locale} dict={dict} />
       <MarsScrollProvider locale={locale as Locale}>{children}</MarsScrollProvider>
-      <Footer key={`footer-${locale}`} locale={locale as Locale} dict={dict} />
+      <Footer
+        key={`footer-${locale}`}
+        locale={locale as Locale}
+        dict={dict}
+        siteLinks={cms.settings.siteLinks}
+      />
     </>
   );
 }

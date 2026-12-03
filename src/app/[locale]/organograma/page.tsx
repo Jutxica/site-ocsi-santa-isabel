@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Heart, MessageCircle, ArrowLeft } from "lucide-react";
-import { getDictionary } from "@/i18n";
+import { getCmsData } from "@/lib/cms-store";
 import { SITE_LINKS, type Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
 import { OrgChartInteractive } from "@/components/OrgChartInteractive";
@@ -13,7 +13,8 @@ export default async function OrganogramaPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = loc === "en" ? cms.en : cms.pt;
   const l = (path: string) => `/${loc}${path}`;
 
   return (

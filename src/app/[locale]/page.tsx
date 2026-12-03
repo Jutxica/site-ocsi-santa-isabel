@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Heart, ArrowRight, MessageCircle, ExternalLink } from "lucide-react";
-import { getDictionary } from "@/i18n";
-import { SITE_LINKS, type Locale } from "@/lib/site-config";
+import { getCmsData } from "@/lib/cms-store";
+import type { Locale } from "@/lib/site-config";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { ImageGalleryLightbox } from "@/components/ImageGalleryLightbox";
@@ -13,7 +13,9 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = cms[loc];
+  const SITE_LINKS = cms.settings.siteLinks;
   const l = (path: string) => `/${loc}${path}`;
 
   return (
@@ -23,7 +25,7 @@ export default async function HomePage({
         {/* Foto posicionada para destacar o rosto no topo em mobile e na direita em desktop/TV */}
         <div className="absolute inset-0 lg:left-[26%]">
           <img
-            src="/images/01_home/hero-principal.webp"
+            src={cms.settings.heroImage}
             alt={dict.meta.siteName}
             className="w-full h-full object-cover object-[center_18%] lg:object-[center_20%]"
           />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Heart, MessageCircle, ExternalLink, ArrowLeft } from "lucide-react";
-import { getDictionary } from "@/i18n";
+import { getCmsData } from "@/lib/cms-store";
 import { SITE_LINKS, type Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
 import { ImageGalleryLightbox } from "@/components/ImageGalleryLightbox";
@@ -12,7 +12,8 @@ export default async function GivingGalaPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = loc === "en" ? cms.en : cms.pt;
   const l = (path: string) => `/${loc}${path}`;
 
   const isPt = loc === "pt";

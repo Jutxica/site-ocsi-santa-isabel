@@ -9,3 +9,7 @@ out
 *.pptx
 imagens/
 Nunes-Lunga-Umue.webp
+
+# Local CMS fallback storage (production uses Supabase)
+data/cms-db.json
+public/uploads/

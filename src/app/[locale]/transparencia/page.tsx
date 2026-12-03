@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import { getDictionary } from "@/i18n";
-import { SITE_LINKS, type Locale } from "@/lib/site-config";
+import { ArrowRight, ExternalLink, Download } from "lucide-react";
+import { getCmsData } from "@/lib/cms-store";
+import type { Locale } from "@/lib/site-config";
 import { PageHero } from "@/components/PageHero";
 
 export default async function TransparencyPage({
@@ -11,7 +11,10 @@ export default async function TransparencyPage({
 }) {
   const { locale } = await params;
   const loc = (locale === "en" ? "en" : "pt") as Locale;
-  const dict = getDictionary(loc);
+  const cms = await getCmsData();
+  const dict = cms[loc];
+  const SITE_LINKS = cms.settings.siteLinks;
+  const docs = cms.transparencyDocs.filter((d) => Boolean(d.url));
   const l = (path: string) => `/${loc}${path}`;
 
   const pillars =
@@ -54,6 +57,42 @@ export default async function TransparencyPage({
                 {dict.transparency.description}
               </p>
             </div>
+
+            {docs.length > 0 && (
+              <div className="space-y-3">
+                <h3 className="font-serif text-xl font-semibold text-forest">
+                  {loc === "pt"
+                    ? "Documentos disponíveis para download (PDF)"
+                    : "Available reports & documents (PDF)"}
+                </h3>
+                <ul className="divide-y divide-sand-dark border-y border-sand-dark">
+                  {docs.map((doc) => (
+                    <li
+                      key={doc.id}
+                      className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    >
+                      <div>
+                        <p className="text-sm sm:text-base font-semibold text-ink">
+                          {loc === "pt" ? doc.titlePt : doc.titleEn}
+                        </p>
+                        <p className="text-xs text-ink-muted tabular-nums">
+                          {doc.year}
+                        </p>
+                      </div>
+                      <a
+                        href={doc.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-forest bg-sage hover:bg-sage-mid/35 rounded-full shrink-0 transition-colors"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        {loc === "pt" ? "Descarregar PDF" : "Download PDF"}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <ul className="divide-y divide-sand-dark border-y border-sand-dark">
               {dict.transparency.items.map((item) => (
