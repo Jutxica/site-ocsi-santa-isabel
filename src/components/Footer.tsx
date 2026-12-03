@@ -255,9 +255,23 @@ export function Footer({ locale, dict, siteLinks }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <div className="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
           <p>{dict.footer.copyright}</p>
-          <p>Luanda · Viana · Angola</p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1">
+            <span>Luanda · Viana · Angola</span>
+            <span className="hidden sm:inline text-white/30">·</span>
+            <p>
+              {locale === "pt" ? "Feito com dedicação por " : "Crafted with dedication by "}
+              <a
+                href="https://www.linkedin.com/in/jo%C3%A3o-rodrigues-utxica-7a2556343/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/85 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors font-medium"
+              >
+                Utxica
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
