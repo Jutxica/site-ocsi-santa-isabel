@@ -21,54 +21,51 @@ export default async function PastProjectsPage({
         image="/images/05_o_que_ja_fizemos/banner-o-que-ja-fizemos.webp"
       />
 
-      <section className="py-16 sm:py-24 bg-sand">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-7">
-          <div className="bg-white rounded-2xl p-8 border border-sand-dark">
-            <h2 className="font-serif text-2xl font-semibold text-forest pb-4 mb-5 border-b border-sand-dark">
+      <section className="py-16 sm:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-14">
+          <div className="border-t-2 border-terracotta pt-6">
+            <h2 className="font-serif text-2xl font-semibold text-forest tracking-[-0.015em] mb-6">
               {dict.pastProjects.developedTitle}
             </h2>
-            <ul className="space-y-3">
+            <ul className="divide-y divide-sand-dark border-t border-sand-dark">
               {dict.pastProjects.developed.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm sm:text-base text-ink-muted"
+                  className="py-3.5 text-sm sm:text-base text-ink-muted leading-relaxed"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-terracotta mt-2 shrink-0" />
-                  <span>{item}</span>
+                  {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-white rounded-2xl p-8 border border-sand-dark">
-            <h2 className="font-serif text-2xl font-semibold text-forest pb-4 mb-5 border-b border-sand-dark">
+          <div className="border-t-2 border-forest pt-6">
+            <h2 className="font-serif text-2xl font-semibold text-forest tracking-[-0.015em] mb-6">
               {dict.pastProjects.managedTitle}
             </h2>
-            <ul className="space-y-3">
+            <ul className="divide-y divide-sand-dark border-t border-sand-dark">
               {dict.pastProjects.managed.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm sm:text-base text-ink-muted"
+                  className="py-3.5 text-sm sm:text-base text-ink-muted leading-relaxed"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0" />
-                  <span>{item}</span>
+                  {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-white rounded-2xl p-8 border border-sand-dark">
-            <h2 className="font-serif text-2xl font-semibold text-forest pb-4 mb-5 border-b border-sand-dark">
+          <div className="border-t-2 border-terracotta pt-6">
+            <h2 className="font-serif text-2xl font-semibold text-forest tracking-[-0.015em] mb-6">
               {dict.pastProjects.communityTitle}
             </h2>
-            <ul className="space-y-3">
+            <ul className="divide-y divide-sand-dark border-t border-sand-dark">
               {dict.pastProjects.community.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm sm:text-base text-ink-muted"
+                  className="py-3.5 text-sm sm:text-base text-ink-muted leading-relaxed"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-terracotta mt-2 shrink-0" />
-                  <span>{item}</span>
+                  {item}
                 </li>
               ))}
             </ul>

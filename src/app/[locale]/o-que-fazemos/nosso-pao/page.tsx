@@ -31,36 +31,38 @@ export default async function NossoPaoPage({
         image="/images/04_o_que_fazemos/nosso_pao_mbolo_yetu/banner-mbolo-yetu.webp"
       />
 
-      <section className="py-16 sm:py-20 bg-sand">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="py-16 sm:py-24 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <Link
             href={l("/o-que-fazemos")}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             {dict.common.backToActions}
           </Link>
 
-          {dict.nossoPao.paragraphs.map((p, i) => (
-            <p
-              key={i}
-              className="text-base sm:text-lg text-ink-muted leading-relaxed"
-            >
-              {p}
-            </p>
-          ))}
-
-          <div className="rounded-2xl bg-terracotta-soft border border-terracotta/25 p-6 sm:p-8">
-            <p className="font-serif text-xl text-earth font-medium leading-relaxed">
-              {dict.nossoPao.impactBanner}
-            </p>
+          <div className="space-y-5">
+            {dict.nossoPao.paragraphs.map((p, i) => (
+              <p
+                key={i}
+                className="text-base sm:text-lg text-ink-muted leading-[1.8]"
+              >
+                {p}
+              </p>
+            ))}
           </div>
 
-          <div className="bg-white rounded-2xl p-7 border border-sand-dark">
-            <h2 className="font-serif text-2xl font-semibold text-forest">
+          <blockquote className="my-8 border-l-2 border-terracotta pl-6 py-1">
+            <p className="font-serif text-xl sm:text-2xl text-forest font-medium leading-relaxed">
+              {dict.nossoPao.impactBanner}
+            </p>
+          </blockquote>
+
+          <div className="pt-8 border-t border-sand-dark">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest tracking-[-0.015em]">
               {dict.nossoPao.needsTitle}
             </h2>
-            <p className="mt-3 text-base text-ink-muted leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-ink-muted leading-[1.8]">
               {dict.nossoPao.needsText}
             </p>
           </div>

@@ -29,7 +29,7 @@ export default async function HistoryPage({
         image="/images/02_quem_somos/ocsi_e_historico/historico-01.webp"
       />
 
-      <section className="py-16 sm:py-24 bg-sand">
+      <section className="py-16 sm:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <Link
@@ -41,23 +41,23 @@ export default async function HistoryPage({
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-14">
-            <div className="lg:col-span-8 space-y-5 max-w-[68ch]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mb-16 items-start">
+            <div className="lg:col-span-7 space-y-5 max-w-[65ch]">
               {dict.about.historyParagraphs.map((p, i) => (
                 <p
                   key={i}
-                  className="text-base sm:text-lg text-ink-muted leading-relaxed"
+                  className="text-base sm:text-lg text-ink-muted leading-[1.75]"
                 >
                   {p}
                 </p>
               ))}
             </div>
-            <div className="lg:col-span-4">
-              <div className="bg-sage/60 rounded-2xl p-7">
-                <p className="font-serif text-lg font-medium text-forest-dark leading-relaxed">
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <blockquote className="border-l-2 border-terracotta pl-6 py-1">
+                <p className="font-serif text-xl sm:text-2xl font-medium text-forest leading-relaxed">
                   {dict.about.historyHighlight}
                 </p>
-              </div>
+              </blockquote>
             </div>
           </div>
 

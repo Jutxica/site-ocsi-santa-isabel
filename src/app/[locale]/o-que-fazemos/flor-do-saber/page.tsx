@@ -37,38 +37,38 @@ export default async function FlorDoSaberPage({
         image="/images/04_o_que_fazemos/programa_educacao_flor_do_saber/flor-do-saber-foto-02.webp"
       />
 
-      <section className="py-16 sm:py-20 bg-sand">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section className="py-16 sm:py-24 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Link
             href={l("/o-que-fazemos")}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             {dict.common.backToActions}
           </Link>
 
-          <p className="text-lg text-ink leading-relaxed">
+          <p className="text-lg sm:text-xl text-ink leading-[1.75] max-w-[65ch]">
             {dict.florDoSaber.intro}
           </p>
 
-          <div className="space-y-6">
+          <div className="divide-y divide-sand-dark border-y border-sand-dark">
             {dict.florDoSaber.initiatives.map((item) => (
               <div
                 key={item.title}
-                className="bg-white rounded-2xl p-7 border border-sand-dark flex flex-col sm:flex-row items-start gap-6"
+                className="py-8 flex flex-col sm:flex-row items-start gap-6"
               >
-                <div className="w-16 h-16 rounded-2xl bg-sage/60 flex items-center justify-center p-3 shrink-0">
+                <div className="w-14 h-14 rounded-xl bg-sage/55 flex items-center justify-center p-2.5 shrink-0">
                   <img
                     src={item.icon}
                     alt={item.title}
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <div>
-                  <h2 className="font-serif text-2xl font-semibold text-forest">
+                <div className="max-w-[62ch]">
+                  <h2 className="font-serif text-2xl font-semibold text-forest tracking-[-0.015em]">
                     {item.title}
                   </h2>
-                  <p className="mt-2.5 text-base text-ink-muted leading-relaxed">
+                  <p className="mt-2.5 text-base text-ink-muted leading-[1.8]">
                     {item.description}
                   </p>
                 </div>

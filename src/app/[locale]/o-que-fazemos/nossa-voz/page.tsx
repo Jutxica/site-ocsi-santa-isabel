@@ -33,11 +33,11 @@ export default async function NossaVozPage({
         image="/images/04_o_que_fazemos/nossa_voz_coral/banner-coral-flor-do-imbondeiro.webp"
       />
 
-      <section className="py-16 sm:py-20 bg-sand">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="py-16 sm:py-24 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <Link
             href={l("/o-que-fazemos")}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             {dict.common.backToActions}
@@ -46,7 +46,7 @@ export default async function NossaVozPage({
           {dict.nossaVoz.paragraphs.map((p, i) => (
             <p
               key={i}
-              className="text-base sm:text-lg text-ink-muted leading-relaxed"
+              className="text-base sm:text-lg text-ink-muted leading-[1.8]"
             >
               {p}
             </p>
@@ -55,7 +55,7 @@ export default async function NossaVozPage({
       </section>
 
       {/* Vídeos do Coral */}
-      <section className="py-16 bg-white border-y border-sand-dark">
+      <section className="py-16 bg-sand border-y border-sand-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>

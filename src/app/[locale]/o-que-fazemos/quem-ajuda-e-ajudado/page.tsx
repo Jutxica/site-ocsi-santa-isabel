@@ -30,11 +30,11 @@ export default async function QuemAjudaPage({
         image="/images/04_o_que_fazemos/quem_ajuda_e_ajudado/banner-quem-ajuda-e-ajudado.webp"
       />
 
-      <section className="py-16 sm:py-20 bg-sand">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="py-16 sm:py-24 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <Link
             href={l("/o-que-fazemos")}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             {dict.common.backToActions}
@@ -43,7 +43,7 @@ export default async function QuemAjudaPage({
           {dict.quemAjuda.paragraphs.map((p, idx) => (
             <p
               key={idx}
-              className="text-base sm:text-lg text-ink-muted leading-relaxed"
+              className="text-base sm:text-lg text-ink-muted leading-[1.8]"
             >
               {p}
             </p>

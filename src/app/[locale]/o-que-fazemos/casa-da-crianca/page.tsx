@@ -30,27 +30,27 @@ export default async function CasaDaCriancaPage({
         image="/images/04_o_que_fazemos/casa_da_crianca/casa-da-crianca-principal.webp"
       />
 
-      <section className="py-16 sm:py-20 bg-sand">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="py-16 sm:py-24 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Link
             href={l("/o-que-fazemos")}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-terracotta transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             {dict.common.backToActions}
           </Link>
 
-          <p className="text-lg text-ink leading-relaxed">
+          <p className="text-lg sm:text-xl text-ink leading-[1.75] max-w-[65ch]">
             {dict.casaDaCrianca.intro}
           </p>
 
-          <div className="bg-white rounded-2xl p-8 border border-sand-dark">
-            <h2 className="font-serif text-2xl font-semibold text-forest mb-5">
+          <div className="border-y border-sand-dark py-8 sm:py-10">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest tracking-[-0.015em] mb-6">
               {dict.casaDaCrianca.measuresTitle}
             </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3.5">
               {dict.casaDaCrianca.measures.map((m) => (
-                <li key={m} className="flex items-baseline gap-2.5 text-sm sm:text-base text-ink-muted">
+                <li key={m} className="flex items-baseline gap-3 text-base text-ink-muted leading-relaxed">
                   <span className="text-terracotta font-semibold">—</span>
                   <span>{m}</span>
                 </li>
@@ -58,23 +58,20 @@ export default async function CasaDaCriancaPage({
             </ul>
           </div>
 
-          <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
+          <p className="text-base sm:text-lg text-ink-muted leading-[1.8] max-w-[65ch]">
             {dict.casaDaCrianca.dailyLife}
           </p>
         </div>
       </section>
 
       {/* As 10 Atividades */}
-      <section className="py-16 sm:py-24 bg-white border-t border-sand-dark">
+      <section className="py-16 sm:py-24 bg-sand border-t border-sand-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10">
-            <p className="text-xs font-bold uppercase tracking-widest text-terracotta">
-              {dict.casaDaCrianca.activitiesEyebrow}
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-1">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest tracking-[-0.02em]">
               {dict.casaDaCrianca.activitiesTitle}
             </h2>
-            <p className="mt-2 text-base text-ink-muted">
+            <p className="mt-3 text-base sm:text-lg text-ink-muted leading-relaxed">
               {dict.casaDaCrianca.activitiesSubtitle}
             </p>
           </div>

@@ -30,22 +30,32 @@ export default async function ManaTitiPage({
         image="/images/03_mana_titi/banner-mana-titi.webp"
       />
 
-      <section className="py-16 sm:py-24 bg-sand">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest">
+      <section className="py-16 sm:py-24 bg-white">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-forest tracking-[-0.02em]">
             {dict.manaTiti.bioTitle}
           </h2>
           {dict.manaTiti.bioParagraphs.map((p, idx) => (
             <p
               key={idx}
-              className="text-base sm:text-lg text-ink-muted leading-relaxed"
+              className="text-base sm:text-lg text-ink-muted leading-[1.8]"
             >
               {p}
             </p>
           ))}
 
+          <blockquote className="my-10 border-l-2 border-terracotta pl-6 py-1">
+            <p className="font-serif text-xl sm:text-2xl text-forest font-medium leading-relaxed">
+              {dict.manaTiti.legacyStats}
+            </p>
+          </blockquote>
+
+          <p className="text-base sm:text-lg text-ink-muted leading-[1.8]">
+            {dict.manaTiti.closingParagraph}
+          </p>
+
           {/* Foundation Callout */}
-          <div className="my-10 rounded-2xl bg-forest text-white p-8 sm:p-10 shadow-md">
+          <div className="my-12 rounded-2xl bg-forest text-white p-8 sm:p-10">
             <h3 className="font-serif text-2xl sm:text-3xl font-semibold">
               {dict.manaTiti.foundationTitle}
             </h3>
@@ -64,16 +74,6 @@ export default async function ManaTitiPage({
               </a>
             </div>
           </div>
-
-          <div className="rounded-2xl bg-sage/55 border border-sage-mid/35 p-6 sm:p-8">
-            <p className="font-serif text-xl text-forest font-medium leading-relaxed">
-              {dict.manaTiti.legacyStats}
-            </p>
-          </div>
-
-          <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
-            {dict.manaTiti.closingParagraph}
-          </p>
 
           {/* Entrevista em vídeo com Irmã Domingas */}
           <div className="pt-6 space-y-4">

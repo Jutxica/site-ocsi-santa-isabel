@@ -59,14 +59,14 @@ export default async function AboutPage({
       />
 
       {/* OCSI Somos Todos Nós + Vídeo + Missão e Valores */}
-      <section className="py-16 sm:py-24 bg-sand">
+      <section className="py-16 sm:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-7 space-y-5 max-w-[68ch]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-7 space-y-5 max-w-[65ch]">
               {dict.about.introParagraphs.map((p, i) => (
                 <p
                   key={i}
-                  className="text-base sm:text-lg text-ink-muted leading-relaxed"
+                  className="text-base sm:text-lg text-ink-muted leading-[1.75]"
                 >
                   {p}
                 </p>
@@ -81,21 +81,23 @@ export default async function AboutPage({
             </div>
           </div>
 
-          {/* Missão & Valores */}
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl p-8 border border-sand-dark">
-              <h2 className="font-serif text-2xl font-semibold text-forest tracking-[-0.015em]">
+          {/* Missão & Valores — aberto, sem caixas */}
+          <div className="mt-16 pt-14 border-t border-sand-dark grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+            <div>
+              <div className="h-px w-10 bg-terracotta mb-4" />
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest tracking-[-0.015em]">
                 {dict.about.missionTitle}
               </h2>
-              <p className="mt-3 text-base text-ink-muted leading-relaxed">
+              <p className="mt-4 text-base sm:text-lg text-ink-muted leading-[1.75] max-w-[54ch]">
                 {dict.about.missionText}
               </p>
             </div>
-            <div className="bg-white rounded-2xl p-8 border border-sand-dark">
-              <h2 className="font-serif text-2xl font-semibold text-forest tracking-[-0.015em]">
+            <div>
+              <div className="h-px w-10 bg-terracotta mb-4" />
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-forest tracking-[-0.015em]">
                 {dict.about.valuesTitle}
               </h2>
-              <p className="mt-3 text-base text-ink-muted leading-relaxed">
+              <p className="mt-4 text-base sm:text-lg text-ink-muted leading-[1.75] max-w-[54ch]">
                 {dict.about.valuesText}
               </p>
             </div>
